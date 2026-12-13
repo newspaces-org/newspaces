@@ -10,16 +10,29 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Fetch edited files
+      - name: Patch layout and css
         run: |
-          curl -fsSL "$BASE/_layouts/post.html" -o _layouts/post.html
-          curl -fsSL "$BASE/assets/css/newspaces.css" -o assets/css/newspaces.css
-        env:
-          BASE: https://pv-e9b64abdb946-agent37-459a1f7b-8df8-4ab3-9812-318c96578e82.freebuff.site
+          python3 - <<'PY'
+          import io
+          p = '_layouts/post.html'
+          s = io.open(p, encoding='utf-8').read()
+          s = s.replace('<article class="ns-article">', '<article class="ns-article ns-article-{{ page.slug }}">')
+          io.open(p, 'w', encoding='utf-8').write(s)
+          c = 'assets/css/newspaces.css'
+          css = io.open(c, encoding='utf-8').read()
+          extra = '''
+/* long headlines: match the hero width and keep the type from towering */
+.ns-article-smart-bio-island .ns-article-head { max-width: none; }
+.ns-article-smart-bio-island .ns-article-title { font-size: clamp(30px, 4.4vw, 58px); line-height: 1.07; }
+'''
+          if 'ns-article-smart-bio-island' not in css:
+              css = css.rstrip() + '\n' + extra
+              io.open(c, 'w', encoding='utf-8').write(css)
+          PY
       - name: Commit
         run: |
           git config user.name "newspaces-org-code"
           git config user.email "spatia.novum@gmail.com"
           git add _layouts/post.html assets/css/newspaces.css
-          git commit -m "style: smaller full-width headline for long article titles"
+          git diff --cached --quiet || git commit -m "style: smaller full-width headline for long article titles"
           git push
