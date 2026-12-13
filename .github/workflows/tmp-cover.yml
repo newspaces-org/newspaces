@@ -1,0 +1,27 @@
+name: tmp-cover
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  add:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: fetch image
+        run: |
+          set -euo pipefail
+          mkdir -p site/assets/articles/npo-newspaces
+          curl -fsSL "https://www.codebuff.com/api/v1/generate-image/9bcb8e84-dcd1-42f8-9491-34af75a847f8.jpg" -o site/assets/articles/npo-newspaces/cover.png
+          test "$(stat -c%s site/assets/articles/npo-newspaces/cover.png)" -gt 300000
+          file site/assets/articles/npo-newspaces/cover.png
+      - name: commit and clean up
+        run: |
+          set -euo pipefail
+          git config user.name newspaces-org-code
+          git config user.email spatia.novum@gmail.com
+          git add site/assets/articles/npo-newspaces/cover.png
+          git commit -m "Add cover image for NPO NewSpaces article"
+          git rm -q .github/workflows/tmp-cover.yml
+          git commit -m "Remove temporary workflow"
+          git push
