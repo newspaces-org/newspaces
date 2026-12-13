@@ -1,0 +1,26 @@
+name: tmp-cover2
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  add:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: copy image to published assets
+        run: |
+          set -euo pipefail
+          mkdir -p assets/articles/npo-newspaces
+          cp site/assets/articles/npo-newspaces/cover.png assets/articles/npo-newspaces/cover.png
+          ls -l assets/articles/npo-newspaces/cover.png
+      - name: commit and clean up
+        run: |
+          set -euo pipefail
+          git config user.name newspaces-org-code
+          git config user.email spatia.novum@gmail.com
+          git add assets/articles/npo-newspaces/cover.png
+          git commit -m "Add cover image to published assets"
+          git rm -q .github/workflows/tmp-cover2.yml
+          git commit -m "Remove temporary workflow"
+          git push
