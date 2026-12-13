@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Aquatic Cyber-Biology: Living Islands Designed to Build Themselves While Cleaning the Water"
+short_title: "Aquatic Cyber-Biology: Living Islands"
 date: 2026-12-12
 slug: smart-bio-island
 tags: ["Sea", "Infrastructure", "Environments"]
