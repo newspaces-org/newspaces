@@ -12,23 +12,12 @@ jobs:
       - uses: actions/checkout@v4
       - name: Patch layout and css
         run: |
-          python3 - <<'PY'
-          import io
-          p = '_layouts/post.html'
-          s = io.open(p, encoding='utf-8').read()
-          s = s.replace('<article class="ns-article">', '<article class="ns-article ns-article-{{ page.slug }}">')
-          io.open(p, 'w', encoding='utf-8').write(s)
-          c = 'assets/css/newspaces.css'
-          css = io.open(c, encoding='utf-8').read()
-          extra = '''
-/* long headlines: match the hero width and keep the type from towering */
-.ns-article-smart-bio-island .ns-article-head { max-width: none; }
-.ns-article-smart-bio-island .ns-article-title { font-size: clamp(30px, 4.4vw, 58px); line-height: 1.07; }
-'''
-          if 'ns-article-smart-bio-island' not in css:
-              css = css.rstrip() + '\n' + extra
-              io.open(c, 'w', encoding='utf-8').write(css)
-          PY
+          sed -i 's|<article class="ns-article">|<article class="ns-article ns-article-{{ page.slug }}">|' _layouts/post.html
+          if ! grep -q ns-article-smart-bio-island assets/css/newspaces.css; then
+            printf '%s\n' '' '/* long headlines: match the hero width and keep the type from towering */' '.ns-article-smart-bio-island .ns-article-head { max-width: none; }' '.ns-article-smart-bio-island .ns-article-title { font-size: clamp(30px, 4.4vw, 58px); line-height: 1.07; }' >> assets/css/newspaces.css
+          fi
+          grep -n 'ns-article ns-article' _layouts/post.html
+          tail -3 assets/css/newspaces.css
       - name: Commit
         run: |
           git config user.name "newspaces-org-code"
