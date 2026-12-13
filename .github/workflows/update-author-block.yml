@@ -1,0 +1,29 @@
+name: update-author-block
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  edit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Edit author line
+        run: |
+          python3 - <<'PY'
+          p = '_posts/2026-12-12-smart-bio-island.md'
+          s = open(p, encoding='utf-8').read()
+          old = 'President &amp; Project Lead, Non-profit Association “Neue Räume für die Menschheit”<br>'
+          new = 'President &amp; Project Lead, Non-profit Association “Neue Räume für die Menschheit (New Spaces for Mankind)”<br>'
+          if old in s:
+              open(p, 'w', encoding='utf-8').write(s.replace(old, new))
+              print('patched')
+          else:
+              print('already done or not found')
+          PY
+      - name: Commit
+        run: |
+          git config user.name "newspaces-org-code"
+          git config user.email "spatia.novum@gmail.com"
+          git add _posts/2026-12-12-smart-bio-island.md
+          git diff --cached --quiet || git commit -m "content: full official name in author block"
+          git push
