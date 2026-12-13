@@ -78,6 +78,6 @@ Economist (Master’s Degree)</p>
 
 ---
 
-1. Floating treatment wetlands - https://www.sciencedirect.com/science/article/abs/pii/S0048969720302862
-2. the Uros people of Lake Titicaca - https://en.wikipedia.org/wiki/Uru_people
-3. Mycelium-based composites - https://www.mdpi.com/2071-1050/17/24/11350
+1. [Floating treatment wetlands](https://www.sciencedirect.com/science/article/abs/pii/S0048969720302862)
+2. [the Uros people of Lake Titicaca](https://en.wikipedia.org/wiki/Uru_people)
+3. [Mycelium-based composites](https://www.mdpi.com/2071-1050/17/24/11350)
