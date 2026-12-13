@@ -73,7 +73,7 @@ Turning this vision into a proven reality requires collaboration across discipli
 Ultimately, our goal goes far beyond individual lakes. Our vision is a global network of “smart” biological filters that returns clean water to nature—proving that humanity’s presence can make the planet cleaner, smarter, and more harmonious.
 
 <p class="ns-author"><strong>Authored by Mag. Petr Solovyev</strong><br>
-President &amp; Project Lead, Non-profit Association “Neue Räume für die Menschheit”<br>
+President &amp; Project Lead, Non-profit Association “Neue Räume für die Menschheit (New Spaces for Mankind)”<br>
 Economist (Master’s Degree)</p>
 
 ---
