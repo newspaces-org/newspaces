@@ -14,7 +14,7 @@ a:hover { color: var(--color-accent-800); text-decoration: underline; }
 .ns-nav { display: flex; gap: 20px; flex-wrap: wrap; }
 .ns-nav a { color: inherit; }
 .ns-brand, .ns-brand:hover { display: block; color: var(--color-text); text-decoration: none; padding: clamp(28px,5vw,56px) 0 clamp(20px,3vw,32px); }
-.ns-title { margin: 0 0 0 -0.04em; font-size: clamp(48px, 10.5vw, 150px); line-height: 0.9; letter-spacing: -0.035em; }
+.ns-title { margin: 0 0 0 -0.04em; font-size: clamp(34px, 10.5vw, 150px); line-height: 0.9; letter-spacing: -0.035em; }
 .ns-title .cmyk-head { display: block; }
 .ns-rule-head { height: 5px; border: 0; margin: 0; border-top: 2px solid var(--color-text); border-bottom: 1px solid var(--color-text); }
 .ns-rule-cut { height: 0; border: 0; margin: 0; border-top: 1px solid var(--color-text); }
