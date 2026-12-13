@@ -1,0 +1,37 @@
+name: Fix the sideways scroll on the NPO article
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/fix-npo-pre-wrap.yml'
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Let the two pre blocks wrap
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path('assets/css/newspaces.css')
+          css = p.read_text()
+          rule = '.ns-article-npo-newspaces .ns-body pre { white-space: pre-wrap; overflow-wrap: anywhere; max-width: 100%; }\n'
+          anchor = '.ns-article-npo-newspaces .ns-hero figure { --ratio: 1/1 !important; }\n'
+          if rule.strip() not in css:
+              assert anchor in css, 'anchor not found'
+              css = css.replace(anchor, anchor + rule, 1)
+              p.write_text(css)
+          print('rule present:', rule.strip() in p.read_text())
+          PY
+      - name: Commit
+        run: |
+          git rm -q .github/workflows/fix-npo-pre-wrap.yml
+          git config user.name "newspaces-org-code"
+          git config user.email "spatia.novum@gmail.com"
+          git add -A
+          git commit -m "Wrap the long pre blocks in the NPO article so the page does not scroll sideways"
+          git push origin main
