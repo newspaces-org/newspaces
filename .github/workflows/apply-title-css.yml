@@ -1,0 +1,25 @@
+name: apply-title-css
+on:
+  push:
+    paths:
+      - '.github/workflows/apply-title-css.yml'
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch edited files
+        run: |
+          curl -fsSL "$BASE/_layouts/post.html" -o _layouts/post.html
+          curl -fsSL "$BASE/assets/css/newspaces.css" -o assets/css/newspaces.css
+        env:
+          BASE: https://pv-e9b64abdb946-agent37-459a1f7b-8df8-4ab3-9812-318c96578e82.freebuff.site
+      - name: Commit
+        run: |
+          git config user.name "newspaces-org-code"
+          git config user.email "spatia.novum@gmail.com"
+          git add _layouts/post.html assets/css/newspaces.css
+          git commit -m "style: smaller full-width headline for long article titles"
+          git push
