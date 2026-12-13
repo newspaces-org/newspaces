@@ -1,0 +1,34 @@
+name: Import Smart Bio-Island pictures
+on:
+  push:
+    paths:
+      - '.github/workflows/import-smart-bio-island.yml'
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download pictures
+        run: |
+          set -e
+          dir=assets/articles/smart-bio-island
+          mkdir -p "$dir"
+          base=https://article-pictures-b5xow7-preview.freebuff.site/img
+          for n in cover cover-thumb f1-alte-donau f1-alte-donau-thumb f2-neusiedl f2-neusiedl-thumb f3-cross-section f3-cross-section-thumb f4-balaton-calm f4-balaton-calm-thumb f5-balaton-storm f5-balaton-storm-thumb; do
+            curl -fsSL "$base/$n.jpg" -o "$dir/$n.jpg"
+            size=$(stat -c%s "$dir/$n.jpg")
+            if [ "$size" -lt 40000 ]; then echo "$n is too small ($size)"; exit 1; fi
+          done
+          ls -l "$dir"
+      - name: Commit pictures
+        run: |
+          set -e
+          git config user.name "Newspaces"
+          git config user.email "info@newspaces.org"
+          git add assets/articles/smart-bio-island
+          if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
+          git commit -m "Add Smart Bio-Island pictures
+echo skip
+          git push
