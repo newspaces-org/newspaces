@@ -25,7 +25,7 @@ layout: default
     {%- if p.url == lead.url or shown >= 3 -%}{%- continue -%}{%- endif -%}
     {%- include post-image.html post=p thumb=true -%}
     {%- unless post_img -%}{%- continue -%}{%- endunless -%}
-    {%- assign shown = shown | plus: 1 %}
+    {%- assign shown = shown | plus: 1 -%}
   <article class="ns-second">
     <a href="{{ p.url | relative_url }}" class="halftone ns-thumb"><img src="{{ post_img | relative_url }}" alt="{{ p.title | escape }}" loading="lazy"></a>
     <span class="ns-meta ns-meta-sm"><span class="ns-spot">{{ p.tags.first }}</span><span>{{ p.date | date: "%Y" }}</span></span>
