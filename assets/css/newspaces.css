@@ -139,3 +139,7 @@ a:hover { color: var(--color-accent-800); text-decoration: underline; }
 /* long headlines: match the hero width and keep the type from towering */
 .ns-article-smart-bio-island .ns-article-head { max-width: none; }
 .ns-article-smart-bio-island .ns-article-title { font-size: clamp(30px, 4.4vw, 58px); line-height: 1.07; }
+
+/* long lead headline on the home page: smaller type, image at the top */
+.ns-lead-long { align-items: start; }
+.ns-lead-long .ns-lead-title { font-size: clamp(32px, 3.4vw, 46px); line-height: 1.08; letter-spacing: -0.02em; }

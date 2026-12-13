@@ -4,8 +4,9 @@ layout: default
 {%- assign featured = site.posts | where: "featured", true | first -%}
 {%- if featured -%}{%- assign lead = featured -%}{%- else -%}{%- assign lead = site.posts.first -%}{%- endif -%}
 {%- include post-image.html post=lead -%}{%- assign lead_img = post_img -%}
+{%- assign lead_len = lead.title | size -%}
 
-<section class="ns-lead{% unless lead_img %} ns-lead-noimg{% endunless %}">
+<section class="ns-lead{% unless lead_img %} ns-lead-noimg{% endunless %}{% if lead_len > 70 %} ns-lead-long{% endif %}">
   {% if lead_img %}<a href="{{ lead.url | relative_url }}" class="ns-lead-fig">{% include figure.html src=lead_img alt=lead.title ratio="4/3" %}</a>{% endif %}
   <div class="ns-lead-copy">
     {% include meta.html post=lead %}
