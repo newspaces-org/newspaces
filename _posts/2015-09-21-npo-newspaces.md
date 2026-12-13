@@ -67,3 +67,4 @@ Our list of goals will grow as our society develops and is enriched by new membe
 Summaries of our projects and information about their implementation will be put on our website for our readers and associates..
 
 **We are always happy to welcome new members into our organisation!**
+
