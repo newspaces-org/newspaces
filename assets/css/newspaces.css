@@ -135,3 +135,7 @@ a:hover { color: var(--color-accent-800); text-decoration: underline; }
 [data-look="eco"] .halftone img, [data-look="eco"] .ns-screen img, [data-look="eco"] .ns-body img { border-radius: var(--radius-md); }
 [data-look="eco"] .ns-body img { filter: none; }
 .ns-tld { color: var(--color-accent); }
+
+/* long headlines: match the hero width and keep the type from towering */
+.ns-article-smart-bio-island .ns-article-head { max-width: none; }
+.ns-article-smart-bio-island .ns-article-title { font-size: clamp(30px, 4.4vw, 58px); line-height: 1.07; }

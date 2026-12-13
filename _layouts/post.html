@@ -11,7 +11,7 @@ layout: default
   {%- assign body = content | replace_first: _tag, '' -%}
 {%- endif -%}
 {%- assign words = content | strip_html | number_of_words -%}
-<article class="ns-article">
+<article class="ns-article ns-article-{{ page.slug }}">
   <div class="ns-article-head">
     <span class="ns-meta">{% for t in page.tags limit:1 %}<a class="ns-kicker-link" href="{{ '/archive/' | relative_url }}#{{ t | slugify }}">{{ t }}</a>{% endfor %}<span>{{ page.date | date: "%B %-d, %Y" }}</span><span>{{ words | divided_by: 220 | plus: 1 }} min read</span></span>
     <h1 class="ns-article-title">{{ page.title }}</h1>
