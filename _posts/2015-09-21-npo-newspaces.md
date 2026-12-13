@@ -4,8 +4,9 @@ date: 2015-09-21 10:06:52 +0000
 slug: npo-newspaces
 excerpt: "A new life is beginning! Neue Räume f ü r Menschheit ( New Spaces for Mankind )* is a non-profit charitable organisation. It was founded in Vienna by a dedicated group of people who wanted to popularise the idea of…"
 tags: ["NPO NewSpaces"]
-image: /assets/articles/npo-newspaces/cover.png
-thumbnail: /assets/articles/npo-newspaces/cover.png
+image: /assets/articles/npo-newspaces/cover.jpg
+thumbnail: /assets/articles/npo-newspaces/cover.jpg
+hero_ratio: "1/1"
 ---
 
 <!-- original_nid: 25, 26 -->

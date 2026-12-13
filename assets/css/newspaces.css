@@ -74,6 +74,18 @@ a:hover { color: var(--color-accent-800); text-decoration: underline; }
 .ns-article-title { margin: 0 0 0 -0.035em; font-size: clamp(44px, 7vw, 96px); line-height: 1.02; letter-spacing: -0.03em; }
 .ns-article-lede { margin: 32px 0 0; font-style: italic; font-size: clamp(21px, 2.2vw, 26px); line-height: 1.5; max-width: 40ch; color: color-mix(in srgb, var(--color-text) 85%, transparent); }
 .ns-hero { margin-top: 56px; }
+/* NPO article: logo on the left, headline on the right */
+.ns-article-npo-newspaces { display: flex; flex-direction: column; }
+@media (min-width: 761px) {
+  .ns-article-npo-newspaces { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); column-gap: clamp(28px, 5vw, 72px); align-items: center; }
+  .ns-article-npo-newspaces .ns-hero { grid-column: 1; grid-row: 1; margin-top: 0; }
+  .ns-article-npo-newspaces .ns-article-head { grid-column: 2; grid-row: 1; max-width: none; }
+  .ns-article-npo-newspaces .ns-article-title { font-size: clamp(30px, 3.6vw, 54px); line-height: 1.05; }
+  .ns-article-npo-newspaces .ns-article-grid { grid-column: 1 / -1; grid-row: 2; }
+}
+@media (max-width: 760px) {
+  .ns-article-npo-newspaces .ns-hero { order: -1; margin-top: 0; margin-bottom: 32px; }
+}
 .ns-article-grid { display: grid; grid-template-columns: minmax(0, 220px) minmax(0, 64ch); gap: 40px clamp(28px,5vw,80px); margin-top: 64px; }
 @media (max-width: 760px) { .ns-article-grid { grid-template-columns: minmax(0, 1fr); } .ns-aside { order: 2; } }
 .ns-aside { font-size: 14px; line-height: 1.6; display: flex; flex-direction: column; gap: 20px; }
