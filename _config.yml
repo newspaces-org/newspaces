@@ -26,3 +26,4 @@ defaults:
     values: { layout: post }
   - scope: { path: "" , type: pages }
     values: { layout: page }
+# hero rebuild 2026-12-13
